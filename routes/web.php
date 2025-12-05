@@ -23,10 +23,9 @@ Route::get('/news-feeds', [ContentController::class, 'index'])->name('news-feeds
 // Show single content with encrypted ID
 Route::get('/news-feeds/{encryptedId}', [ContentController::class, 'showEncrypted'])->name('news-feeds.show');
 
-
-
-
-
+Route::get('/', function () {
+    return redirect()->route('login');   
+});
 
 // Admin Routes
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
